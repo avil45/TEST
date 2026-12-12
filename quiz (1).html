@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>श्रीमद्भगवद्गीता जयंती प्रश्नोत्तरी | सनातन धर्म संस्था, बस्ती</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#f26b0f;--od:#c94f00;--tint:#fff1e6;--ink:#1c1917;--muted:#78716c;--line:#ece7e2}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4f2;color:var(--ink);font:16px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:520px;min-height:100vh;min-height:100dvh;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column}
+section{padding:0 20px 24px}
+.hero{margin:0 -20px 18px;padding:34px 24px 30px;background:var(--o);color:#fff;border-radius:0 0 32px 32px}
+.hero small{display:inline-block;background:#fff;color:var(--od);border-radius:99px;padding:2px 12px;font-weight:700}
+.hero h1{margin:14px 0 6px;font-size:34px;line-height:1.3;font-weight:800}
+.hero p{margin:0;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:var(--tint);color:var(--od);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px}
+.rules{color:var(--muted);padding-left:18px;margin:14px 0 22px;font-size:15px}
+h2{font-size:21px;margin:0 0 12px;font-weight:800}
+label.field{display:block;font-weight:500;font-size:14px;color:var(--muted);margin-bottom:12px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:4px;padding:13px 14px;border:2px solid transparent;border-radius:14px;background:#f5f3f1;color:var(--ink);font:inherit;font-size:17px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--o);background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;background:var(--o);color:#fff;cursor:pointer}
+button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--od);outline-offset:2px}
+button.light{background:#f5f3f1;color:var(--ink)}
+button.wide{width:100%;font-size:18px;padding:14px}
+button:disabled{opacity:.35;cursor:default}
+.muted{color:var(--muted);font-size:13px;text-align:center}
+#quiz{flex:1;display:flex;flex-direction:column;padding-bottom:0}
+.top{position:sticky;top:0;z-index:2;background:#fff;margin:0 -20px;padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.clock{background:var(--tint);color:var(--od);border-radius:99px;padding:5px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+#submit{padding:6px 14px;font-size:14px;background:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}.bar div{height:100%;background:var(--o);transition:width .25s}
+.count{margin:20px 0 4px;color:var(--o);font-weight:800}
+#question{font-size:22px;font-weight:700;line-height:1.45;margin-bottom:18px}
+#options{display:grid;gap:12px;margin-bottom:20px}
+button.opt{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:13px 14px;font-weight:500;font-size:17px}
+.key{flex:none;width:34px;height:34px;border-radius:10px;background:#f5f3f1;display:grid;place-items:center;font-weight:800}
+button.opt.on{border-color:var(--o);background:var(--tint)}button.opt.on .key{background:var(--o);color:#fff}
+.dock{position:sticky;bottom:0;margin:auto -20px 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.dock>.row button{flex:1}
+details summary{list-style:none;text-align:center;cursor:pointer;font-size:14px;color:var(--muted);padding:0 0 8px;font-weight:700}
+#palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:40vh;overflow:auto;padding:3px 3px 10px}
+#palette button{padding:7px 0;border-radius:10px;background:#f5f3f1;color:var(--ink);font-size:14px}
+#palette button.done{background:var(--o);color:#fff}#palette button.now{outline:3px solid var(--ink)}
+#result{padding-top:24px}
+.score{font-size:64px;font-weight:800;color:var(--o);text-align:center;background:var(--tint);border-radius:24px;padding:18px 0}
+#details{background:#f5f3f1;border-radius:16px;padding:12px 16px}
+.review{border-bottom:1px solid var(--line);padding:10px 0}.ok{color:#15803d}.no{color:#b91c1c}
+#certificate{margin-top:22px;border:6px solid var(--o);border-radius:16px;padding:28px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+#certificate p{margin:0}#certificate h2{font-size:34px;margin:0;color:var(--od)}
+#certName{font-size:30px;font-weight:800}
+.signs{width:100%;display:flex;justify-content:space-between;gap:16px;font-size:13px;margin-top:24px}.signs span{border-top:1px solid var(--ink);padding-top:4px;min-width:36%}
+#admin{padding-top:20px}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+.hide{display:none!important}
+@media(min-width:560px){body{padding:20px 0}.app{min-height:calc(100vh - 40px);border-radius:28px;box-shadow:0 20px 60px #0001}.hero{border-radius:28px 28px 32px 32px}}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .app{max-width:none;min-height:0;box-shadow:none;display:block}main{display:block}section,#result{padding:0}
+  body.print-cert main>:not(#result),body.print-cert #result>:not(#certificate),body.print-cert .noprint{display:none!important}
+  body.print-cert #certificate{margin:0;height:270mm;justify-content:space-evenly;break-inside:avoid;font-size:21px}
+}
+
+/* ===== प्रीमियम रूप ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#ff8a1f,#f26b0f 45%,#b83b00);padding:38px 24px 62px;margin-bottom:0}
+.hero:before{content:"ॐ";position:absolute;right:-14px;top:-34px;font-size:210px;line-height:1.2;opacity:.14}
+.hero:after{content:"";position:absolute;right:-90px;bottom:-130px;width:260px;height:260px;border-radius:50%;border:2px solid #fff3;box-shadow:0 0 0 28px #ffffff12,0 0 0 60px #ffffff0c}
+.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(34px,9vw,42px);text-shadow:0 3px 14px #7a260055}
+.hero q{display:block;margin-top:14px;font-size:15px;border-left:3px solid #fff;padding-left:10px}
+.tiles{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-34px;text-align:center}
+.tiles div{background:#fff;border-radius:18px;box-shadow:0 10px 28px #9c3d0026;padding:10px 4px;font-size:13px;color:var(--muted);font-weight:700}
+.tiles b{display:block;font-size:24px;line-height:1.4;color:var(--od)}
+.rules{background:var(--tint);border-radius:16px;padding:12px 14px 12px 32px;color:#7c4a26}
+button:not(.light):not(.opt):not(#palette button):not(#submit){background:linear-gradient(135deg,#ff8a1f,#e25800);box-shadow:0 8px 20px #f26b0f45}
+.top{background:#fffffff0;backdrop-filter:blur(8px)}
+.count{display:inline-block;align-self:flex-start;background:var(--tint);border-radius:99px;padding:3px 14px;font-size:14px}
+button.opt{box-shadow:0 3px 12px #1c19170a;transition:border-color .15s,background .15s,transform .1s}
+button.opt:hover{border-color:#ffbd8a}
+button.opt.on{box-shadow:0 8px 22px #f26b0f30}
+button.opt.on:after{content:"✓";margin-left:auto;color:var(--od);font-size:20px;font-weight:800}
+.ring{--p:0;width:200px;height:200px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#fff 63%,transparent 64%),conic-gradient(var(--o) calc(var(--p)*1%),#f3e7dc 0)}
+.ring .score{background:none;font-size:34px;padding:0}
+#praise{text-align:center;font-weight:800;color:var(--od);font-size:18px}
+@media print{.ring{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<main>
+
+<section id="intro">
+  <div class="hero">
+    <small>गीता जयंती विशेष</small>
+    <h1>श्रीमद्भगवद्गीता<br>प्रश्नोत्तरी</h1>
+    <p>सनातन धर्म संस्था, बस्ती</p>
+    <q>कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</q>
+  </div>
+  <div class="tiles"><div><b>150</b>प्रश्न</div><div><b>60</b>मिनट</div><div><b>🎁</b>विशेष उपहार</div></div>
+  <ul class="rules">
+    <li>हर सही उत्तर पर 1 अंक, गलत पर कटौती नहीं।</li>
+    <li>एक मोबाइल नंबर से केवल पहला प्रयास मान्य।</li>
+    <li>उपहार: बस्ती के श्रेष्ठ प्रतिभागियों को (अधिक अंक, कम समय)।</li>
+  </ul>
+  <form id="form">
+    <h2>प्रतिभागी विवरण</h2>
+    <div class="fields">
+      <label class="field">पूरा नाम<input type="text" id="name" maxlength="80" required pattern=".*\S.*" autocomplete="name"></label>
+      <label class="field">पिता का नाम<input type="text" id="father" maxlength="80" required pattern=".*\S.*"></label>
+      <label class="field full">मोबाइल नंबर<input type="tel" id="mobile" maxlength="10" inputmode="numeric" required pattern="[6-9][0-9]{9}" title="10 अंकों का सही मोबाइल नंबर लिखें"></label>
+      <label class="field full">पता<textarea id="address" rows="2" maxlength="200" required></textarea></label>
+    </div>
+    <p class="muted">आपका विवरण और परिणाम आयोजक संस्था को भेजा जाएगा।</p>
+    <button class="wide">क्विज़ शुरू करें →</button>
+  </form>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="top">
+    <div class="row"><span class="clock">⏱ <span id="timer">60:00</span></span><button type="button" id="submit">जमा करें</button></div>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="count">प्रश्न <span id="num"></span> / <span class="total"></span></div>
+  <div id="question"></div>
+  <div id="options"></div>
+  <div class="dock">
+    <details><summary>▲ सभी प्रश्न • उत्तर दिए: <span id="count">0</span></summary><div id="palette"></div></details>
+    <div class="row"><button class="light" id="prev">← पिछला</button><button id="next">अगला →</button></div>
+  </div>
+</section>
+
+<section id="result" class="hide">
+  <div class="noprint">
+    <h2>प्रतियोगिता पूर्ण</h2>
+    <div class="ring" id="ring"><div class="score" id="score"></div></div>
+    <p id="praise"></p>
+    <p id="details" style="white-space:pre-line"></p>
+    <p id="status" role="status"></p>
+    <button id="retry" class="hide">परिणाम दोबारा भेजें</button>
+    <button class="light" id="showReview">उत्तर देखें</button>
+    <div id="review" class="hide"></div>
+  </div>
+  <div id="certificate">
+    <div><b>सनातन धर्म संस्था, बस्ती</b></div>
+    <div><h2>प्रशस्ति-पत्र</h2></div>
+    <p>यह प्रमाणित किया जाता है कि</p>
+    <div><div id="certName"></div><p>पिता का नाम: <b id="certFather"></b></p></div>
+    <p>ने श्रीमद्भगवद्गीता जयंती के अवसर पर आयोजित<br>श्रीमद्भगवद्गीता प्रतियोगिता में सहभागिता की।</p>
+    <p>प्राप्तांक: <b id="certScore"></b> &nbsp;•&nbsp; दिनांक: <b id="certDate"></b></p>
+    <div class="signs"><span>प्रतियोगिता संयोजक</span><span>सनातन धर्म संस्था, बस्ती</span></div>
+    <button class="noprint" id="print">प्रमाण-पत्र डाउनलोड करें (PDF)</button>
+  </div>
+</section>
+
+<section id="admin" class="hide">
+  <div>
+    <h2>आयोजक पैनल</h2>
+    <button id="login">Google से लॉगिन करें</button>
+    <button class="light hide" id="csv">CSV डाउनलोड करें</button>
+    <p id="adminMsg"></p>
+    <div class="table"><table id="table"></table></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+/* ===== 1. अपना Firebase config यहाँ paste करें ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCSn7MMzyHopdOF3xYJ_onqWuSFjvCvG5Q",
+  authDomain: "pratiyogita-a56ec.firebaseapp.com",
+  projectId: "pratiyogita-a56ec",
+  storageBucket: "pratiyogita-a56ec.firebasestorage.app",
+  messagingSenderId: "939700759345",
+  appId: "1:939700759345:web:c5c0da46eeb60ec9bb5e10"
+};
+
+/* ===== 2. प्रश्न: [प्रश्न, [विकल्प], सही विकल्प का क्रम (0 से), स्तर] ===== */
+const bank = [
+// सरल 1-50
+['गीता महाभारत के किस पर्व में आती है?',['आदिपर्व','भीष्मपर्व','द्रोणपर्व','शांतिपर्व'],1,'सरल'],
+['महाभारत के भीष्मपर्व के किन अध्यायों में गीता का वर्णन है?',['1 से 18','25 से 42','43 से 60','10 से 27'],1,'सरल'],
+['श्रीमद्भगवद्गीता में कुल कितने अध्याय हैं?',['12','16','18','20'],2,'सरल'],
+['प्रचलित गणना के अनुसार गीता में कुल कितने श्लोक हैं?',['500','केवल 650','700','800'],2,'सरल'],
+['गीता का संवाद मुख्यतः किनके बीच है?',['राम और लक्ष्मण','कृष्ण और अर्जुन','भीष्म और युधिष्ठिर','व्यास और धृतराष्ट्र'],1,'सरल'],
+['गीता का उपदेश किस युद्धभूमि में दिया गया?',['पंचवटी','कुरुक्षेत्र','नैमिषारण्य','प्रयाग'],1,'सरल'],
+['कुरुक्षेत्र को गीता के प्रथम श्लोक में किस नाम से संबोधित किया गया है?',['तपोभूमि','धर्मक्षेत्र','कर्मभूमि','मोक्षपुरी'],1,'सरल'],
+['गीता का प्रथम अध्याय कौन-सा है?',['सांख्ययोग','कर्मयोग','अर्जुनविषादयोग','भक्तियोग'],2,'सरल'],
+['गीता का दूसरा अध्याय किस नाम से जाना जाता है?',['सांख्ययोग','ज्ञानविज्ञानयोग','विभूतियोग','ध्यानयोग'],0,'सरल'],
+['भक्तियोग गीता का कौन-सा अध्याय है?',['दसवाँ','ग्यारहवाँ','बारहवाँ','तेरहवाँ'],2,'सरल'],
+['गीता का अंतिम अर्थात अठारहवाँ अध्याय कौन-सा है?',['मोक्षसंन्यासयोग','श्रद्धात्रयविभागयोग','पुरुषोत्तमयोग','दैवासुरसम्पद्विभागयोग'],0,'सरल'],
+['गीता में अर्जुन के सारथी कौन थे?',['भीष्म','श्रीकृष्ण','द्रोणाचार्य','संजय'],1,'सरल'],
+['धृतराष्ट्र को युद्धभूमि का वर्णन किसने सुनाया?',['विदुर','भीष्म','संजय','कृपाचार्य'],2,'सरल'],
+['अर्जुन ने किस भाव से श्रीकृष्ण की शरण लेकर मार्गदर्शन माँगा?',['शिष्य','राजा','प्रतिद्वंद्वी','सेनापति'],0,'सरल'],
+['गीता के उपदेश की स्मृति में गीता जयंती किस तिथि को मनाई जाती है?',['चैत्र शुक्ल नवमी','मार्गशीर्ष शुक्ल एकादशी','श्रावण पूर्णिमा','कार्तिक अमावस्या'],1,'सरल'],
+['गीता के अनुसार आत्मा कैसी है?',['नश्वर','अमर और अविनाशी','केवल शरीर तक सीमित','जन्म के साथ उत्पन्न होकर नष्ट'],1,'सरल'],
+['“कर्मण्येवाधिकारस्ते” का मुख्य संदेश क्या है?',['फल पर अधिकार','कर्म करने का अधिकार, फल पर नहीं','कर्म छोड़ देना','केवल पूजा करना'],1,'सरल'],
+['गीता में प्रमुख रूप से किन तीन योगमार्गों का वर्णन मिलता है?',['हठ, लय, मंत्र','कर्म, ज्ञान, भक्ति','राज, जप, तप','दान, यज्ञ, व्रत'],1,'सरल'],
+['श्रीकृष्ण ने अर्जुन को किस भाव से युद्ध करने की शिक्षा दी?',['क्रोध और द्वेष से','फलासक्ति छोड़कर कर्तव्यभाव से','लोभ से','प्रतिशोध से'],1,'सरल'],
+['गीता के अनुसार मनुष्य को किसका त्याग करना चाहिए?',['कर्तव्य का','आसक्ति और फल की चिंता का','सत्य का','स्वाध्याय का'],1,'सरल'],
+['“समत्वं योग उच्यते” किस भाव को योग कहता है?',['सुख-दुःख में समभाव','केवल मौन','केवल वनवास','शरीरबल'],0,'सरल'],
+['गीता के अनुसार चंचल मन को वश में करने के दो उपाय क्या हैं?',['धन और बल','अभ्यास और वैराग्य','युद्ध और विजय','भोजन और निद्रा'],1,'सरल'],
+['श्रीकृष्ण ने भक्तों के कितने प्रकार बताए हैं?',['दो','तीन','चार','पाँच'],2,'सरल'],
+['चार प्रकार के भक्तों में श्रीकृष्ण ने किसे श्रेष्ठ कहा है?',['आर्त','अर्थार्थी','जिज्ञासु','ज्ञानी'],3,'सरल'],
+['भगवान को प्रेमपूर्वक अर्पित की जाने वाली चार वस्तुएँ कौन-सी हैं?',['धन, वस्त्र, आभूषण, भोजन','पत्र, पुष्प, फल, जल','सोना, चाँदी, ताँबा, लोहा','दूध, दही, घी, शहद'],1,'सरल'],
+['गीता के अनुसार भगवान अपने अनन्य भक्तों के लिए क्या वहन करते हैं?',['केवल धन','योगक्षेम','केवल यश','केवल राज्य'],1,'सरल'],
+['अवतार लेने के तीन उद्देश्य गीता में कौन-से बताए गए हैं?',['यश, धन, राज्य','सज्जनों की रक्षा, दुष्टों का विनाश, धर्म की स्थापना','यज्ञ, दान, तप','ज्ञान, निद्रा, भोजन'],1,'सरल'],
+['गीता में प्रकृति के कितने गुण बताए गए हैं?',['दो','तीन','चार','आठ'],1,'सरल'],
+['प्रकृति के तीन गुण कौन-से हैं?',['धर्म, अर्थ, काम','सत्त्व, रज, तम','ज्ञान, कर्म, भक्ति','शरीर, मन, बुद्धि'],1,'सरल'],
+['काम, क्रोध और लोभ को गीता में क्या कहा गया है?',['तीन सुखद मार्ग','नरक के तीन द्वार','तीन प्रकार के यज्ञ','तीन वेद'],1,'सरल'],
+['गीता के अनुसार ईश्वर कहाँ निवास करता है?',['केवल पर्वत पर','प्रत्येक प्राणी के हृदय में','केवल मंदिर में','केवल आकाश में'],1,'सरल'],
+['“यदा यदा हि धर्मस्य...” श्लोक किस अध्याय में है?',['दूसरे','चौथे','सातवें','दसवें'],1,'सरल'],
+['गीता में विश्वरूप दर्शन किस अध्याय में वर्णित है?',['नवम','दशम','एकादश','द्वादश'],2,'सरल'],
+['अर्जुन को विश्वरूप देखने के लिए श्रीकृष्ण ने क्या प्रदान किया?',['दिव्य अस्त्र','दिव्य चक्षु','दिव्य रथ','दिव्य कवच'],1,'सरल'],
+['गीता के अनुसार शरीर को क्या कहा गया है?',['क्षेत्र','अक्षर','परमधाम','यज्ञ'],0,'सरल'],
+['शरीर रूपी क्षेत्र को जानने वाले को क्या कहा गया है?',['क्षेत्रपाल','क्षेत्रज्ञ','कर्मयोगी','गुणातीत'],1,'सरल'],
+['गीता में श्रद्धा कितने प्रकार की बताई गई है?',['दो','तीन','चार','सात'],1,'सरल'],
+['सात्त्विक सुख का परिणाम कैसा बताया गया है?',['अंत में दुःख','अंत में अमृततुल्य','केवल मोह','अज्ञान'],1,'सरल'],
+['गीता के अनुसार सात्त्विक दान कैसा होता है?',['प्रतिफल की इच्छा से','उचित देश-काल-पात्र को, कर्तव्य समझकर','अपमान करके','दिखावे के लिए'],1,'सरल'],
+['गीता में यज्ञ, दान और तप किस भाव से करने को कहा गया है?',['फल की लालसा से','श्रद्धा से','दंभ से','भय से'],1,'सरल'],
+['“मा शुचः” का अर्थ क्या है?',['शोक मत करो','युद्ध मत करो','मौन रहो','घर लौट जाओ'],0,'सरल'],
+['गीता के अंतिम श्लोक में संजय किसके योग और किसके धनुषधारी होने का उल्लेख करते हैं?',['भीष्म और द्रोण','कृष्ण और अर्जुन','धृतराष्ट्र और विदुर','कर्ण और दुर्योधन'],1,'सरल'],
+['गीता में भगवानुवाच के रूप में उपदेश देने वाले कौन हैं?',['संजय','धृतराष्ट्र','श्रीकृष्ण','व्यास'],2,'सरल'],
+['गीता का वर्णन धृतराष्ट्र को किसने सुनाया?',['अर्जुन','संजय','कृष्ण','भीम'],1,'सरल'],
+['गीता में आत्मा को कौन-सा तत्व नष्ट नहीं कर सकता?',['शस्त्र','अग्नि','जल','उपर्युक्त सभी'],3,'सरल'],
+['गीता के अनुसार इन्द्रिय-विषयों से उत्पन्न सुख कैसे हैं?',['शाश्वत','आदि और अंत वाले, अतः अनित्य','हमेशा दुःखरहित','आत्मा के समान'],1,'सरल'],
+['किसे गीता में स्थितप्रज्ञ कहा गया है?',['जो कामनाओं का त्याग कर आत्मा में संतुष्ट है','जो धन संग्रह करता है','जो क्रोध करता है','जो कर्म छोड़ देता है'],0,'सरल'],
+['गीता के अनुसार मनुष्य को किसके कल्याण में रत रहना चाहिए?',['केवल अपने','सभी प्राणियों के','केवल परिवार के','केवल मित्रों के'],1,'सरल'],
+['“योगः कर्मसु कौशलम्” का सामान्य भाव क्या है?',['कर्मों में कुशलता ही योग है','कर्म का त्याग ही योग है','केवल युद्ध ही योग है','धन कमाना ही योग है'],0,'सरल'],
+['गीता को किसका सार कहा गया है?',['उपनिषदों का','नाट्यशास्त्र का','अर्थशास्त्र का','आयुर्वेद का'],0,'सरल'],
+// कठिन 51-130
+['गीता के प्रथम अध्याय में कितने श्लोक हैं?',['43','47','72','78'],1,'कठिन'],
+['द्वितीय अध्याय में कितने श्लोक हैं?',['47','72','43','42'],1,'कठिन'],
+['तृतीय अध्याय में कितने श्लोक हैं?',['29','34','43','47'],2,'कठिन'],
+['चतुर्थ अध्याय में कितने श्लोक हैं?',['42','47','28','34'],0,'कठिन'],
+['पंचम अध्याय में कितने श्लोक हैं?',['20','29','30','43'],1,'कठिन'],
+['षष्ठ अध्याय में कितने श्लोक हैं?',['47','42','34','28'],0,'कठिन'],
+['सप्तम अध्याय में कितने श्लोक हैं?',['20','27','30','34'],2,'कठिन'],
+['अष्टम अध्याय में कितने श्लोक हैं?',['24','28','34','42'],1,'कठिन'],
+['नवम अध्याय में कितने श्लोक हैं?',['28','34','42','47'],1,'कठिन'],
+['दशम अध्याय में कितने श्लोक हैं?',['34','42','47','55'],1,'कठिन'],
+['एकादश अध्याय में कितने श्लोक हैं?',['47','55','72','78'],1,'कठिन'],
+['द्वादश अध्याय में कितने श्लोक हैं?',['20','24','27','28'],0,'कठिन'],
+['त्रयोदश अध्याय में कितने श्लोक हैं?',['27','28','34','42'],2,'कठिन'],
+['चतुर्दश अध्याय में कितने श्लोक हैं?',['20','24','27','28'],2,'कठिन'],
+['पंचदश अध्याय में कितने श्लोक हैं?',['20','24','28','34'],0,'कठिन'],
+['षोडश अध्याय में कितने श्लोक हैं?',['20','24','27','28'],1,'कठिन'],
+['सप्तदश अध्याय में कितने श्लोक हैं?',['24','27','28','34'],2,'कठिन'],
+['अष्टादश अध्याय में कितने श्लोक हैं?',['72','78','80','85'],1,'कठिन'],
+['किस अध्याय में सबसे अधिक श्लोक हैं?',['द्वितीय','एकादश','अष्टादश','षष्ठ'],2,'कठिन'],
+['द्वितीय अध्याय में स्थितप्रज्ञ का वर्णन किन श्लोकों में है?',['1-10','20-30','55-72','40-54'],2,'कठिन'],
+['गीता के श्लोकों में मुख्यतः किस छंद का प्रयोग हुआ है?',['अनुष्टुप्','गायत्री','त्रिष्टुप्','जगती'],0,'कठिन'],
+['अनुष्टुप् छंद के एक श्लोक में कितने अक्षर होते हैं?',['24','28','32','36'],2,'कठिन'],
+['गीता का उपदेश कुरुक्षेत्र के किस स्थान पर दिया गया माना गया है?',['ज्योतिसर','ब्रह्मसरोवर','सन्निहित सरोवर','भीष्मकुंड'],0,'कठिन'],
+['गीता के अनुसार आत्मा किससे भी परे है?',['केवल शरीर से','इन्द्रियों, मन और बुद्धि से','केवल पृथ्वी से','केवल जल से'],1,'कठिन'],
+['मनुष्य अनिच्छा होते हुए भी पाप की ओर किससे प्रेरित होता है?',['सत्त्वगुण','रजोगुण से उत्पन्न काम और क्रोध','भय मात्र','आलस्य मात्र'],1,'कठिन'],
+['गीता में किस अग्नि को कर्मों को भस्म करने वाली कहा गया है?',['यज्ञाग्नि','ज्ञानाग्नि','वैश्वानराग्नि','बड़वाग्नि'],1,'कठिन'],
+['ज्ञान प्राप्त करने के लिए किन गुणों का होना आवश्यक बताया गया है?',['श्रद्धा, तत्परता और इन्द्रिय-संयम','धन, बल और यश','क्रोध, उत्साह और लोभ','मौन, निद्रा और भोजन'],0,'कठिन'],
+['किस प्रकार का व्यक्ति गीता के अनुसार सुख नहीं पाता?',['शांतचित्त','अशांत','श्रद्धावान','संयमी'],1,'कठिन'],
+['कर्मयोगी कर्म किस उद्देश्य से करता है?',['केवल धन के लिए','अन्तःकरण की शुद्धि के लिए','प्रशंसा के लिए','प्रतिशोध के लिए'],1,'कठिन'],
+['शरीर के नौ द्वारों में कौन-सा समूह सही है?',['दो आँखें, दो कान, दो नासाछिद्र, मुख, गुदा, उपस्थ','दो आँखें, दो कान, मुख, दो हाथ, दो पैर','सात इन्द्रियाँ और दो मन','चार हाथ, चार पैर, मुख'],0,'कठिन'],
+['गीता में समदर्शी ज्ञानी किनमें समान दृष्टि रखता है?',['केवल मित्र और शत्रु','विद्वान ब्राह्मण, गाय, हाथी, कुत्ता और चाण्डाल','केवल मनुष्य','केवल देवताओं में'],1,'कठिन'],
+['ध्यानयोग के अभ्यास के लिए भोजन और व्यवहार कैसा होना चाहिए?',['अत्यधिक','युक्त अर्थात संतुलित','अनियमित','केवल उपवास'],1,'कठिन'],
+['भगवान के अनुसार चंचल मन को नियंत्रित करना कठिन है, पर किनसे संभव है?',['अभ्यास और वैराग्य','दंड और भय','धन और यश','निद्रा और मनोरंजन'],0,'कठिन'],
+['भगवान की अष्टधा प्रकृति में कौन-सा समूह सम्मिलित है?',['पृथ्वी, जल, अग्नि, वायु, आकाश, मन, बुद्धि, अहंकार','पृथ्वी, जल, सूर्य, चंद्र, मन, प्राण, आत्मा, बुद्धि','पाँच ज्ञानेन्द्रियाँ और पाँच कर्मेन्द्रियाँ','सत्त्व, रज, तम और पुरुष'],0,'कठिन'],
+['भगवान ने जगत में अपनी व्यापकता का उदाहरण किससे दिया है?',['सूत्र में मणियों के समान','समुद्र में लहरों के समान','आकाश में बादलों के समान','वृक्ष में पत्तों के समान'],0,'कठिन'],
+['विभूतियोग में नक्षत्रों में भगवान ने स्वयं को क्या बताया है?',['सूर्य','चन्द्रमा','ध्रुव','मंगल'],1,'कठिन'],
+['विभूतियोग में वेदों में भगवान ने स्वयं को कौन-सा वेद कहा है?',['ऋग्वेद','यजुर्वेद','सामवेद','अथर्ववेद'],2,'कठिन'],
+['विभूतियोग में पर्वतों में भगवान ने स्वयं को क्या बताया है?',['हिमालय','मेरु','विन्ध्य','मन्दराचल'],1,'कठिन'],
+['विभूतियोग में वृक्षों में भगवान कौन हैं?',['नीम','अश्वत्थ','वट','आम'],1,'कठिन'],
+['विभूतियोग में देवर्षियों में भगवान कौन हैं?',['वशिष्ठ','नारद','अत्रि','भृगु'],1,'कठिन'],
+['विभूतियोग में पाण्डवों में भगवान ने किसे अपनी विभूति कहा है?',['भीम','युधिष्ठिर','अर्जुन','नकुल'],2,'कठिन'],
+['विभूतियोग में शस्त्रधारियों में भगवान किसे बताते हैं?',['परशुराम','राम','भीष्म','द्रोण'],1,'कठिन'],
+['विश्वरूप दर्शन के समय अर्जुन ने भगवान को किस रूप में देखा?',['केवल चतुर्भुज','अनन्त मुखों और रूपों वाले विराट स्वरूप में','केवल बालरूप में','केवल योगनिद्रा में'],1,'कठिन'],
+['“निमित्तमात्रं भव सव्यसाचिन्” किस अध्याय से संबंधित है?',['दशम','एकादश','द्वादश','अष्टादश'],1,'कठिन'],
+['गीता के अनुसार किस भक्त का भगवान शीघ्र उद्धार करते हैं?',['जो मन को भगवान में लगाकर प्रेमपूर्वक भजता है','जो केवल दिखावा करता है','जो फल के लिए पूजा करता है','जो दूसरों से द्वेष करता है'],0,'कठिन'],
+['भक्तियोग में “अनिकेतः” का आशय क्या है?',['घर छोड़कर वन में रहना अनिवार्य','किसी एक स्थान में आसक्ति न रखना','घर बनाना','मंदिर में रहना'],1,'कठिन'],
+['क्षेत्र और क्षेत्रज्ञ का विवेचन किस अध्याय में है?',['द्वादश','त्रयोदश','चतुर्दश','पंचदश'],1,'कठिन'],
+['क्षेत्र के पाँच इन्द्रिय-विषय कौन-से हैं?',['शब्द, स्पर्श, रूप, रस, गंध','रूप, रस, धन, यश, बल','मन, बुद्धि, अहंकार, चित्त, प्राण','पृथ्वी, जल, अग्नि, वायु, आकाश'],0,'कठिन'],
+['ज्ञान के उदाहरणों में कौन-सा गुण गीता में बताया गया है?',['अमानित्व','दंभ','हिंसा','अशौच'],0,'कठिन'],
+['त्रिगुणों में सत्त्वगुण का फल क्या बताया गया है?',['दुःख','सुख और ज्ञान','अज्ञान','मोह'],1,'कठिन'],
+['रजोगुण का फल क्या बताया गया है?',['दुःख','ज्ञान','वैराग्य','मोक्ष'],0,'कठिन'],
+['तमोगुण का फल क्या बताया गया है?',['सुख','ज्ञान','अज्ञान','वैराग्य'],2,'कठिन'],
+['गुणातीत व्यक्ति की पहचान क्या है?',['मान-अपमान और मित्र-शत्रु में समभाव','केवल प्रशंसा चाहना','कर्मफल में आसक्ति','क्रोध में रहना'],0,'कठिन'],
+['पुरुषोत्तमयोग में संसाररूपी वृक्ष की जड़ कैसी बताई गई है?',['नीचे','ऊपर','चारों ओर','जड़रहित'],1,'कठिन'],
+['गीता के अनुसार भगवान शरीर में किस रूप से स्थित होकर अन्न पचाते हैं?',['प्राणवायु','वैश्वानर अग्नि','सूर्य','चन्द्रमा'],1,'कठिन'],
+['दैवी और आसुरी सम्पदा का वर्णन किस अध्याय में है?',['पंद्रहवाँ','सोलहवाँ','सत्रहवाँ','अठारहवाँ'],1,'कठिन'],
+['आसुरी प्रकृति के छह लक्षणों में कौन शामिल है?',['अभय','अहिंसा','दंभ','क्षमा'],2,'कठिन'],
+['नरक के तीन द्वार कौन-से बताए गए हैं?',['काम, क्रोध, लोभ','मोह, मद, मत्सर','भय, शोक, आलस्य','राग, द्वेष, निद्रा'],0,'कठिन'],
+['श्रद्धा के तीन प्रकार कौन-से हैं?',['ज्ञान, कर्म, भक्ति','सात्त्विकी, राजसी, तामसी','आर्त, जिज्ञासु, ज्ञानी','दैवी, मानवी, आसुरी'],1,'कठिन'],
+['“ॐ तत् सत्” का विवेचन किस अध्याय में है?',['पंद्रहवें','सोलहवें','सत्रहवें','अठारहवें'],2,'कठिन'],
+['मानसिक तप के लक्षणों में कौन-सा समूह आता है?',['मन की प्रसन्नता, सौम्यता, मौन, आत्मसंयम, भावशुद्धि','धन, बल, यश, विजय, अधिकार','उपवास, दान, युद्ध, यात्रा, निद्रा','क्रोध, दंभ, हिंसा, लोभ, मोह'],0,'कठिन'],
+['गीता के अनुसार सात्त्विक कर्ता कैसा होता है?',['फलासक्ति रहित, अहंकाररहित, धैर्यवान और उत्साही','लोभी और हिंसक','आलसी और प्रमादी','दंभयुक्त और असंयमी'],0,'कठिन'],
+['सात्त्विक सुख का आरम्भ कैसा और परिणाम कैसा होता है?',['आरम्भ अमृत, अंत विष','आरम्भ विष के समान, अंत अमृत के समान','आरम्भ और अंत दोनों दुःख','आरम्भ और अंत दोनों मोह'],1,'कठिन'],
+['तामस सुख किससे उत्पन्न होता है?',['ध्यान और विवेक','निद्रा, आलस्य और प्रमाद','कर्तव्य और सेवा','ज्ञान और वैराग्य'],1,'कठिन'],
+['कर्मों की सिद्धि के पाँच कारणों में कौन शामिल है?',['अधिष्ठान','केवल भाग्य','केवल धन','केवल इच्छा'],0,'कठिन'],
+['गीता में संन्यासी/त्यागी किसे श्रेष्ठ रूप में बताया गया है?',['जो कर्मफल का त्याग करता है','जो सभी कर्तव्य छोड़ देता है','जो केवल मौन रहता है','जो समाज से भागता है'],0,'कठिन'],
+['अर्जुन ने अठारहवें अध्याय के अंत में क्या कहा?',['मैं युद्ध नहीं करूँगा','मेरा मोह नष्ट हुआ, मैं आपके वचन का पालन करूँगा','मैं वन जाऊँगा','मैं राज्य त्यागता हूँ'],1,'कठिन'],
+['“यत्र योगेश्वरः कृष्णो...” किसने कहा?',['अर्जुन','संजय','धृतराष्ट्र','व्यास'],1,'कठिन'],
+['संजय ने कृष्ण-अर्जुन संवाद किसकी कृपा से सुना?',['नारद की','व्यास की','भीष्म की','विदुर की'],1,'कठिन'],
+['गीता का आरम्भ अर्जुन की किस अवस्था से होता है?',['विजयोल्लास','विषाद और मोह','ध्यानसमाधि','राज्याभिषेक'],1,'कठिन'],
+['गीता में “गुडाकेश” किसे कहा गया है?',['श्रीकृष्ण','अर्जुन','संजय','भीम'],1,'कठिन'],
+['अर्जुन को “पार्थ” क्यों कहा जाता है?',['वे पृथा अर्थात कुन्ती के पुत्र हैं','वे पृथ्वी के राजा हैं','वे पार्थिव अस्त्र के ज्ञाता हैं','वे पारस मणि के स्वामी हैं'],0,'कठिन'],
+['“धनंजय” नाम अर्जुन को किस कारण मिला?',['धनुष बनाने के कारण','राजसूय यज्ञ के लिए विजय प्राप्त कर धन एकत्र करने के कारण','दान देने के कारण','कुबेर को हराने के कारण'],1,'कठिन'],
+['अर्जुन के रथ की ध्वजा पर किसका चिह्न था?',['गरुड़','हनुमान','नन्दी','सुदर्शन चक्र'],1,'कठिन'],
+['अर्जुन के रथ के घोड़े किस रंग के बताए गए हैं?',['काले','लाल','श्वेत','नीले'],2,'कठिन'],
+['कृष्ण के शंख का नाम क्या था?',['देवदत्त','पाञ्चजन्य','अनन्तविजय','पौण्ड्र'],1,'कठिन'],
+['अर्जुन के शंख का नाम क्या था?',['देवदत्त','पाञ्चजन्य','सुघोष','मणिपुष्पक'],0,'कठिन'],
+['युधिष्ठिर के शंख का नाम क्या था?',['पौण्ड्र','अनन्तविजय','देवदत्त','पाञ्चजन्य'],1,'कठिन'],
+['गीता में वर्णों की उत्पत्ति किस आधार पर बताई गई है?',['जन्म मात्र','गुण और कर्म','धन और बल','प्रदेश और भाषा'],1,'कठिन'],
+['“प्रस्थानत्रयी” के तीन अंग कौन-से हैं?',['वेद, पुराण, स्मृति','उपनिषद्, भगवद्गीता, ब्रह्मसूत्र','रामायण, महाभारत, भागवत','योगसूत्र, न्यायसूत्र, वैशेषिक'],1,'कठिन'],
+// सामान्य 131-150
+['गीता पर लोकमान्य तिलक द्वारा लिखित प्रसिद्ध ग्रंथ कौन-सा है?',['गीतारहस्य','गीतांजलि','ज्ञानेश्वरी','अनासक्ति योग'],0,'सामान्य'],
+['महात्मा गांधी की गीता-व्याख्या का नाम क्या है?',['गीतारहस्य','अनासक्ति योग','गीताई','कृष्ण-संदेश'],1,'सामान्य'],
+['संत विनोबा भावे की मराठी गीता-व्याख्या किस नाम से प्रसिद्ध है?',['ज्ञानेश्वरी','गीताई','गीतारहस्य','यथार्थ गीता'],1,'सामान्य'],
+['संत ज्ञानेश्वर की गीता-टीका का नाम क्या है?',['ज्ञानेश्वरी','गीताई','गूढ़ार्थदीपिका','तत्त्वप्रकाशिका'],0,'सामान्य'],
+['“गूढ़ार्थदीपिका” के रचयिता कौन हैं?',['माधवाचार्य','मधुसूदन सरस्वती','वल्लभाचार्य','अभिनवगुप्त'],1,'सामान्य'],
+['“यथार्थ गीता” के लेखक कौन हैं?',['स्वामी अड़गड़ानन्द जी','स्वामी विवेकानन्द','स्वामी ज्ञानानन्द जी','स्वामी रामसुखदास'],0,'सामान्य'],
+['गीता प्रेस का मुख्यालय किस नगर में है?',['हरिद्वार','गोरखपुर','वाराणसी','मथुरा'],1,'सामान्य'],
+['कश्मीरी शैव सिद्धान्त के अनुसार गीता की व्याख्या किसने की?',['आचार्य अभिनवगुप्त','माधवाचार्य','वल्लभाचार्य','रामानुजाचार्य'],0,'सामान्य'],
+['“तत्त्वप्रकाशिका” नामक गीता-व्याख्या किसने लिखी?',['केशव कश्मीरी भट्ट','मधुसूदन सरस्वती','लोकमान्य तिलक','विनोबा भावे'],0,'सामान्य'],
+['द्वैतमत के गीता-व्याख्याकार के रूप में किसका नाम दिया गया है?',['माधवाचार्य','वल्लभाचार्य','शंकराचार्य','निम्बार्काचार्य'],0,'सामान्य'],
+['शुद्धाद्वैत मत के अनुसार गीता की व्याख्या किसने की?',['वल्लभाचार्य','माधवाचार्य','अभिनवगुप्त','रामानुजाचार्य'],0,'सामान्य'],
+['गीता पर “कृष्ण-संदेश” नामक व्याख्या किसकी है?',['स्वामी महेशानन्द गिरि','स्वामी ज्ञानानन्द','स्वामी अखण्डानन्द','स्वामी विवेकानन्द'],0,'सामान्य'],
+['गीता जयंती किस तिथि को मनाई जाती है?',['मार्गशीर्ष शुक्ल एकादशी','कार्तिक पूर्णिमा','वैशाख शुक्ल तृतीया','आषाढ़ पूर्णिमा'],0,'सामान्य'],
+['“गीता सुगीता कर्तव्या” यह कथन किससे सम्बद्ध है?',['वेदव्यास जी','वाल्मीकि जी','पतंजलि','याज्ञवल्क्य'],0,'सामान्य'],
+['पुस्तक में गीता को “सार्वकालिक, सार्वलौकिक और सार्वजनीन” मानवशास्त्र किसने कहा है?',['स्वामी अड़गड़ानन्द जी','लोकमान्य तिलक','महात्मा गांधी','विनोबा भावे'],0,'सामान्य'],
+['गीता को “भारत की प्राणवायु” किसने कहा है?',['भगिनी निवेदिता','एनी बेसेंट','मैडम ब्लावात्स्की','सरोजिनी नायडू'],0,'सामान्य'],
+['पुस्तक में अंतरिक्ष यात्रा के समय गीता साथ रखने और उससे उत्साह मिलने की बात किससे सम्बद्ध है?',['कल्पना चावला','सुनीता विलियम्स','टेरेशकोवा','सैली राइड'],1,'सामान्य'],
+['“मातृदुग्ध से अधिक हृदय और बुद्धि गीता रूपी दुग्ध से पुष्ट हुई” यह कथन किसका है?',['विनोबा भावे','महात्मा गांधी','लोकमान्य तिलक','अरविन्द'],0,'सामान्य'],
+['“मेरे जीवन का ऐसा कोई दिन नहीं गया...” गीता के श्लोकों के मनन का यह कथन किसका है?',['लोकमान्य बाल गंगाधर तिलक','स्वामी विवेकानन्द','महात्मा गांधी','डॉ. कलाम'],0,'सामान्य'],
+['गीता के उपदेश को धृतराष्ट्र तक पहुँचाने वाले संजय को दिव्यदृष्टि किसने प्रदान की?',['श्रीकृष्ण','वेदव्यास','भीष्म','विदुर'],1,'सामान्य']
+];
+
+/* ===== 3. Firebase (ज़रूरत पड़ने पर ही load होता है) ===== */
+const CDN = 'https://www.gstatic.com/firebasejs/13.4.0/';
+let fbPromise;
+function firebase() {
+  return fbPromise ||= Promise.all([import(CDN + 'firebase-app.js'), import(CDN + 'firebase-firestore.js')])
+    .then(([app, fs]) => { const a = app.initializeApp(firebaseConfig); return { a, fs, db: fs.getFirestore(a) }; })
+    .catch(e => { fbPromise = null; throw e; });
+}
+
+/* ===== 4. प्रश्नोत्तरी ===== */
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+const SECONDS = 3600;
+let idx = 0, endAt = 0, clock, finished = false;
+const answers = Array(bank.length).fill(-1);
+document.querySelector('.total').textContent = bank.length;
+
+function show(id) {
+  ['intro', 'quiz', 'result', 'admin'].forEach(s => $(s).classList.toggle('hide', s !== id));
+  scrollTo(0, 0);
+}
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function render() {
+  const [q, options] = bank[idx];
+  $('num').textContent = idx + 1;
+  $('question').textContent = q;
+  if (render.last !== idx) {
+    render.last = idx;
+    for (const n of [$('question'), $('options')]) n.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280, easing: 'ease-out' });
+  }
+  $('options').replaceChildren(...options.map((o, i) => {
+    const b = el('button', '', 'opt' + (answers[idx] === i ? ' on' : ''));
+    b.append(el('span', 'कखगघ'[i], 'key'), el('span', o));
+    b.onclick = () => { answers[idx] = i; render(); };
+    return b;
+  }));
+  $('prev').disabled = idx === 0;
+  $('next').disabled = idx === bank.length - 1;
+  $('count').textContent = answers.filter(a => a > -1).length;
+  $('bar').style.width = (idx + 1) / bank.length * 100 + '%';
+  [...$('palette').children].forEach((b, i) => b.className = (answers[i] > -1 ? 'done ' : '') + (i === idx ? 'now' : ''));
+}
+const timeLeft = () => Math.max(0, Math.round((endAt - Date.now()) / 1000));
+function tick() {
+  const t = timeLeft();
+  $('timer').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+  if (!t) finish();
+}
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  $('palette').replaceChildren(...bank.map((_, i) => {
+    const b = el('button', i + 1);
+    b.type = 'button';
+    b.onclick = () => { idx = i; render(); };
+    return b;
+  }));
+  endAt = Date.now() + SECONDS * 1000;
+  clock = setInterval(tick, 1000);
+  show('quiz');
+  render();
+};
+$('prev').onclick = () => { idx--; render(); };
+$('next').onclick = () => { idx++; render(); };
+$('submit').onclick = () => {
+  const n = answers.filter(a => a < 0).length;
+  if (confirm(`जमा करें? ${n} प्रश्न अनुत्तरित हैं।`)) finish();
+};
+onbeforeunload = () => endAt && !finished ? true : undefined;
+
+function finish() {
+  if (finished) return;
+  finished = true;
+  clearInterval(clock);
+  const seconds = SECONDS - timeLeft();
+  const score = bank.filter((q, i) => answers[i] === q[2]).length;
+  const data = { name: val('name'), father: val('father'), mobile: val('mobile'), address: val('address'), score, seconds };
+  $('score').textContent = `${score} / ${bank.length}`;
+  $('details').textContent = `नाम: ${data.name}\nपिता का नाम: ${data.father}\nमोबाइल: ${data.mobile}\nपता: ${data.address}\nसमय: ${Math.floor(seconds / 60)} मिनट ${seconds % 60} सेकंड`;
+  $('certName').textContent = data.name;
+  $('certFather').textContent = data.father;
+  $('certScore').textContent = `${score} / ${bank.length}`;
+  $('certDate').textContent = new Date().toLocaleDateString('hi-IN');
+  const pct = score / bank.length * 100;
+  $('ring').style.setProperty('--p', pct);
+  $('praise').textContent = pct >= 90 ? 'अद्भुत! आपका गीता-अध्ययन अत्यंत सराहनीय है।' : pct >= 50 ? 'बहुत अच्छा प्रयास!' : 'स्वाध्याय करते रहें, प्रयास ही प्रगति का मार्ग है।';
+  show('result');
+  save(data);
+}
+
+async function save(data) {
+  const status = $('status'), retry = $('retry');
+  retry.classList.add('hide');
+  if (!firebaseConfig.projectId) { status.textContent = '⚠ अभ्यास मोड: परिणाम संस्था को नहीं भेजा गया।'; return; }
+  status.textContent = 'परिणाम भेजा जा रहा है… पेज बंद न करें।';
+  try {
+    const { fs, db } = await firebase();
+    const write = fs.setDoc(fs.doc(db, 'results', data.mobile), { ...data, at: fs.serverTimestamp() });
+    await Promise.race([write, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 15000))]);
+    status.textContent = '✔ आपका परिणाम संस्था को मिल गया है।';
+  } catch (e) {
+    if (e.code === 'permission-denied') {
+      status.textContent = 'यह प्रविष्टि स्वीकार नहीं हुई। इस मोबाइल नंबर से पहला प्रयास शायद पहले ही जमा है।';
+    } else {
+      status.textContent = 'परिणाम नहीं भेजा जा सका। इंटरनेट जाँचकर दोबारा भेजें।';
+      retry.classList.remove('hide');
+      retry.onclick = () => save(data);
+    }
+  }
+}
+
+$('showReview').onclick = () => {
+  $('review').replaceChildren(...bank.map(([q, o, right], i) => {
+    const d = el('div', '', 'review');
+    d.append(el('b', `${i + 1}. ${q}`),
+      el('div', 'आपका उत्तर: ' + (answers[i] < 0 ? 'नहीं दिया' : o[answers[i]]), answers[i] === right ? 'ok' : 'no'),
+      el('div', 'सही उत्तर: ' + o[right]));
+    return d;
+  }));
+  $('review').classList.toggle('hide');
+};
+$('print').onclick = () => { document.body.classList.add('print-cert'); print(); };
+onafterprint = () => document.body.classList.remove('print-cert');
+
+/* ===== 5. आयोजक पैनल: पेज के पते के अंत में #admin लगाएँ ===== */
+let rows = [];
+const COLS = ['क्रम', 'नाम', 'पिता का नाम', 'मोबाइल', 'पता', 'अंक', 'समय (सेकंड)'];
+$('login').onclick = async () => {
+  const msg = $('adminMsg');
+  if (!firebaseConfig.projectId) { msg.textContent = 'पहले Firebase config डालें।'; return; }
+  try {
+    const [{ a, fs, db }, au] = await Promise.all([firebase(), import(CDN + 'firebase-auth.js')]);
+    await au.signInWithPopup(au.getAuth(a), new au.GoogleAuthProvider());
+    const snap = await fs.getDocs(fs.collection(db, 'results'));
+    rows = snap.docs.map(d => d.data())
+      .sort((x, y) => y.score - x.score || x.seconds - y.seconds)
+      .map((r, i) => [i + 1, r.name, r.father, r.mobile, r.address, r.score, r.seconds]);
+    $('table').replaceChildren(...[COLS, ...rows].map((r, i) => {
+      const tr = document.createElement('tr');
+      tr.append(...r.map(c => el(i ? 'td' : 'th', c)));
+      return tr;
+    }));
+    msg.textContent = `कुल प्रविष्टियाँ: ${rows.length}`;
+    $('csv').classList.remove('hide');
+  } catch (e) {
+    msg.textContent = 'लॉगिन या डेटा पढ़ने में त्रुटि: ' + (e.code || e.message);
+  }
+};
+$('csv').onclick = () => {
+  const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['﻿' + [COLS, ...rows].map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  link.download = 'geeta-quiz-results.csv';
+  link.click();
+};
+if (location.hash === '#admin') show('admin');
+onhashchange = () => location.reload();
+</script>
+</body>
+</html>
